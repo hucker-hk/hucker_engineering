@@ -22,6 +22,52 @@
 
 ---
 
+## 接入新项目流程
+
+将 harness 应用到新项目时，按以下步骤操作：
+
+### 第一步：把 harness 文件放入新项目
+
+在新项目根目录下执行：
+
+```bash
+git clone https://github.com/hucker-hk/hucker_engineering.git temp_harness
+cp -r temp_harness/.claude/ .claude/
+cp temp_harness/CLAUDE.md CLAUDE.md
+cp temp_harness/project-profile.md project-profile.md
+cp temp_harness/review-routing.md review-routing.md
+rm -rf temp_harness
+```
+
+### 第二步：验证文件完整性
+
+**必须先跑确定性脚本，不能先跑斜杠命令。** 斜杠命令依赖 `.claude/commands/` 文件被 Claude Code 发现，如果文件有问题，斜杠命令根本不会出现。
+
+```bash
+git status              # 确认所有 .claude/ 文件和根目录配置文件都在
+node .claude/doctor.js  # 确定性自检（不依赖斜杠命令）
+```
+
+doctor.js 通过（或 pass with warnings）后，打开 Claude Code 进入新项目目录，再运行：
+
+```
+/project-doctor         # Claude 编排的完整检查
+/adapt-project          # 把通用 harness 本地化到新项目
+```
+
+`/adapt-project` 会根据新项目的技术栈、目录结构、验证命令和风险面，生成适合该项目的 `project-profile.md`、`review-routing.md` 和 `.claude/settings.json` 配置建议。用户确认后才修改。
+
+### 常见接入问题
+
+| 问题 | 原因 | 解决 |
+|------|------|------|
+| 输入 `/doctor` 得到 Claude 自检而非 harness 自检 | `/doctor` 是 Claude Code 内置命令，会覆盖自定义命令 | 使用 `/project-doctor` |
+| 斜杠命令不识别 | `.claude/commands/` 文件缺失或 Claude Code 工作目录不对 | 先跑 `git status` 和 `node .claude/doctor.js` 定位缺失文件 |
+| doctor.js 报文件缺失/untracked | harness 文件未被 git 追踪或未正确复制到项目 | 确认 `cp` 操作完整，必要时 `git add .claude/` |
+| `settings.local.json` 冲突 | 该文件被追踪到 git（应 gitignore） | 确认 `.gitignore` 包含 `.claude/settings.local.json` |
+
+---
+
 ## 标准开发闭环
 
 ```text
@@ -364,4 +410,4 @@
 | PostToolUse hook | `post-edit-check.js` | 编辑 .ts/.prisma/.sql 等后自动提醒运行验证 |
 | Settings deny | 永久禁止 | Read .env、curl/wget、force-push、deploy |
 | Settings ask | 必须确认 | rm、git commit、git push、npx |
-| Rules | 6 个 rule 文件 | 架构约束、安全约束、测试约束、git 约束、UI 约束、LLM 行为约束 |
+| Rules | 7 个 rule 文件 | 架构约束、安全约束、测试约束、git 约束、UI 约束、LLM 行为约束、clone/migration 约束 |
