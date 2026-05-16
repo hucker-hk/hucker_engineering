@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(git status *)",
+      "Bash(git diff --name-only *)",
+      "Bash(git diff --stat *)",
+      "Bash(git log --oneline *)",
+      "Bash(git rev-parse *)",
+      "Bash(git ls-files *)",
+      "Bash(node .claude/doctor.js *)",
+      "Bash(bash .claude/doctor.sh *)",
+      "Bash(node .claude/hooks/protect-sensitive-files.js *)",
+      "Bash(node .claude/hooks/post-edit-check.js *)"
+    ],
+    "ask": [
+      "Bash(npm install *)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(rm *)",
+      "Bash(rm -rf *)",
+      "Bash(Remove-Item *)",
+      "Bash(del *)",
+      "Bash(erase *)",
+      "Bash(rmdir *)",
+      "Bash(Set-Content *)",
+      "Bash(Add-Content *)",
+      "Bash(New-Item *)",
+      "Bash(npx *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(./.envrc)",
+      "Read(**/.envrc)",
+      "Read(./.npmrc)",
+      "Read(**/.npmrc)",
+      "Read(./.ssh/**)",
+      "Read(**/.ssh/**)",
+      "Read(./secrets/**)",
+      "Read(**/secrets/**)",
+      "Read(**/.secrets/**)",
+      "Read(./config/credentials.json)",
+      "Read(**/credentials/**)",
+      "Read(**/*credentials*)",
+      "Read(**/*private-key*)",
+      "Read(**/*private_key*)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/*.p12)",
+      "Read(**/*.pfx)",
+      "Read(**/.netrc)",
+      "Read(**/.gitconfig)",
+      "Read(**/.pgpass)",
+      "Read(**/.htpasswd)",
+      "Read(**/.vault-token)",
+      "Read(**/.kube/**)",
+      "Read(**/.docker/**)",
+      "Read(**/.aws/**)",
+      "Read(**/.gnupg/**)",
+      "Read(**/terraform.tfstate*)",
+      "Write(./.env)",
+      "Write(./.env.*)",
+      "Write(**/.env)",
+      "Write(**/.env.*)",
+      "Write(./.envrc)",
+      "Write(**/.envrc)",
+      "Write(./.npmrc)",
+      "Write(**/.npmrc)",
+      "Write(./secrets/**)",
+      "Write(**/secrets/**)",
+      "Write(**/.secrets/**)",
+      "Write(./config/credentials.json)",
+      "Write(**/credentials/**)",
+      "Write(**/*credentials*)",
+      "Write(**/*private-key*)",
+      "Write(**/*private_key*)",
+      "Write(**/*.pem)",
+      "Write(**/*.key)",
+      "Write(**/*.p12)",
+      "Write(**/*.pfx)",
+      "Write(**/.netrc)",
+      "Write(**/.gitconfig)",
+      "Write(**/.pgpass)",
+      "Write(**/.htpasswd)",
+      "Write(**/.vault-token)",
+      "Write(**/.kube/**)",
+      "Write(**/.docker/**)",
+      "Write(**/.aws/**)",
+      "Write(**/.gnupg/**)",
+      "Write(**/terraform.tfstate*)",
+      "Bash(cat .env*)",
+      "Bash(type .env*)",
+      "Bash(Get-Content .env*)",
+      "Bash(gc .env*)",
+      "Bash(head .env*)",
+      "Bash(tail .env*)",
+      "Bash(less .env*)",
+      "Bash(more .env*)",
+      "Bash(curl *)",
+      "Bash(curl.exe *)",
+      "Bash(wget *)",
+      "Bash(wget.exe *)",
+      "Bash(Invoke-WebRequest *)",
+      "Bash(iwr *)",
+      "Bash(deploy *)",
+      "Bash(npm run deploy *)",
+      "Bash(npm publish *)",
+      "Bash(npx wrangler deploy *)",
+      "Bash(npx vercel deploy *)",
+      "Bash(npx netlify deploy *)",
+      "Bash(gh release *)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/protect-sensitive-files.js"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/post-edit-check.js"
+          }
+        ]
+      }
+    ]
+  }
+}
