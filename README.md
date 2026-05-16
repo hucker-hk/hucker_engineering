@@ -12,7 +12,7 @@ node .claude/doctor.js
 
 Use this workflow for normal work:
 
-1. `/doctor` checks that the harness, hooks, permissions, and routing are usable.
+1. `/project-doctor` checks that the harness, hooks, permissions, and routing are usable.
 2. `/adapt-project` updates `project-profile.md` and `review-routing.md` when the target project or stack changes.
 3. `/new-feature <task>` explores the task and writes a plan to `.claude/plans/<task>.md` with `status: draft`.
 4. Review the plan. When you approve it, change the plan to `status: approved`.
@@ -47,3 +47,20 @@ Optional commands:
 - `.claude/agents/`: specialist agents.
 - `.claude/rules/`: always-on behavioral rules.
 - `.claude/skills/`: on-demand workflows and review formats.
+
+## Clone & Migration
+
+After cloning or migrating this harness to a new machine/project:
+
+1. Run `git status` to verify all expected files are present and intact. If files are missing, the harness self-check cannot start.
+2. Run `node .claude/doctor.js` directly — do NOT rely on `/project-doctor` until integrity is confirmed. The slash command depends on Claude Code discovering `.claude/commands/`, which may not happen if files are missing or the working directory is wrong.
+3. After doctor.js passes (or passes with warnings), use `/project-doctor` for the full Claude-orchestrated check.
+4. Verify `.claude/settings.local.json` is gitignored (it contains machine-specific settings and should not be shared across clones).
+
+**Why this matters:** Claude Code has a built-in `/doctor` command that checks its own setup. The harness uses `/project-doctor` to avoid this naming conflict. If you accidentally type `/doctor`, you'll get Claude's built-in check, not the harness check.
+
+Common clone pitfalls:
+- `.claude/` files not tracked in git → missing after clone → slash commands not recognized.
+- `doctor.js` can't run → no deterministic self-check → can't diagnose what's wrong.
+- Working directory mismatch → Claude Code doesn't discover `.claude/commands/`.
+- `settings.local.json` tracked in git → shared across machines → permission conflicts.

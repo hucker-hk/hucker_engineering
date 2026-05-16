@@ -61,6 +61,7 @@
 > 详细 git 约束见 `.claude/rules/git-workflow.md`
 > 详细测试约束见 `.claude/rules/testing.md`
 > 详细 UI/交互约束见 `.claude/rules/ui.md`
+> 详细 clone/migration 约束见 `.claude/rules/migration.md`
 >
 > 项目画像、验证命令和风险策略以 `project-profile.md` 为准。
 > reviewer 路由和 severity gate 以 `review-routing.md` 为准。
@@ -215,7 +216,7 @@ src/core/                 # stable core domain logic
 
 | 场景 | 命令 |
 |------|------|
-| harness 安装 / 配置自检 | `/doctor` |
+| harness 安装 / 配置自检 | `/project-doctor` |
 | 项目接入 / 策略本地化 | `/adapt-project` |
 | 新功能 / bugfix / refactor 需求澄清与计划 | `/new-feature` |
 | 按计划实现功能 | `/build-feature` |

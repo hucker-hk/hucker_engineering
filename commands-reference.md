@@ -8,7 +8,7 @@
 
 | 命令 | 用途 | 何时使用 |
 |------|------|----------|
-| `/doctor` | 配置自检 | 初次接入、修改 harness 后 |
+| `/project-doctor` | 配置自检 | 初次接入、修改 harness 后 |
 | `/adapt-project` | 项目本地化 | 接入新项目、技术栈变化时 |
 | `/new-feature` | 需求澄清 + 计划 | 开发任何非 trivial 功能前 |
 | `/build-feature` | 按计划实现 + 验证 | 计划批准后 |
@@ -49,7 +49,7 @@
 
 ## 命令详细说明
 
-### `/doctor`
+### `/project-doctor`
 
 **用途**：检查 harness 是否安装正确、配置一致、hooks 生效、权限合理。
 

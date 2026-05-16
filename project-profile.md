@@ -27,7 +27,7 @@
 
 | Area | Path(s) | Owner / purpose | Public interface | Notes |
 |------|---------|-----------------|------------------|-------|
-| commands | `.claude/commands/` | Slash command definitions | `/doctor`, `/adapt-project`, `/new-feature`, `/build-feature`, `/review-all`, `/review-architecture`, `/review-security`, `/review-ui`, `/commit-ready`, `/clean`, `/update-docs` | Entry points for user-triggered workflows |
+| commands | `.claude/commands/` | Slash command definitions | `/project-doctor`, `/adapt-project`, `/new-feature`, `/build-feature`, `/review-all`, `/review-architecture`, `/review-security`, `/review-ui`, `/commit-ready`, `/clean`, `/update-docs` | Entry points for user-triggered workflows |
 | agents | `.claude/agents/` | Specialist reviewer/builder agents | Agent names referenced by commands | Invoked by commands via Agent tool |
 | rules | `.claude/rules/` | Long-term behavioral constraints | File presence (auto-loaded) | Always-active rules for LLM behavior |
 | hooks | `.claude/hooks/` | Deterministic safety guards | PreToolUse/PostToolUse hooks | Node.js scripts, no model judgment |
@@ -42,7 +42,7 @@
 | Slash command | `.claude/commands/*.md` | Claude Code slash commands | Primary user interaction |
 | PreToolUse hook | `.claude/hooks/protect-sensitive-files.js` | Blocks sensitive file edits | Runs before Edit/MultiEdit/Write/NotebookEdit |
 | PostToolUse hook | `.claude/hooks/post-edit-check.js` | Reminds about typecheck/migration | Runs after Edit/MultiEdit/Write/NotebookEdit |
-| Doctor script | `.claude/doctor.js` | Deterministic cross-platform harness self-check | Run via `/doctor` or directly |
+| Doctor script | `.claude/doctor.js` | Deterministic cross-platform harness self-check | Run via `/project-doctor` or directly |
 | Legacy doctor script | `.claude/doctor.sh` | Bash self-check for Unix-like shells | Optional compatibility entrypoint |
 
 ## Verification Commands

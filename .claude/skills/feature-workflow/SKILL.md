@@ -33,7 +33,7 @@ description: Project workflow for planning, building, validating, and reviewing 
 /adapt-project
 → 生成 project-profile.md 和 review-routing.md 的本地化建议
 → 用户确认后更新 harness 配置
-/doctor
+/project-doctor
 → 检查 settings、hooks、agent 引用、项目画像和 reviewer 路由
 ```
 

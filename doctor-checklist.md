@@ -19,9 +19,9 @@ This validates file existence, settings JSON, hook scripts, agent definitions, p
 - [ ] `CLAUDE.md` exists at project root.
 - [ ] `.claude/settings.json` exists and is valid JSON.
 - [ ] `.claude/doctor.js` exists and runs in Node.js.
-- [ ] `.claude/commands/` contains `adapt-project`, `new-feature`, `build-feature`, `review-all`, `review-architecture`, `review-security`, `review-ui`, `commit-ready`, `doctor`, `clean`, `update-docs`.
+- [ ] `.claude/commands/` contains `adapt-project`, `new-feature`, `build-feature`, `review-all`, `review-architecture`, `review-security`, `review-ui`, `commit-ready`, `project-doctor`, `clean`, `update-docs`.
 - [ ] `.claude/agents/` contains all agents referenced by commands.
-- [ ] `.claude/rules/` contains architecture, testing, security, git workflow, LLM behavior, and UI rules.
+- [ ] `.claude/rules/` contains architecture, testing, security, git workflow, LLM behavior, migration, and UI rules.
 - [ ] `.claude/hooks/` contains `protect-sensitive-files.js` and `post-edit-check.js`.
 - [ ] `.claude/plans/` exists.
 - [ ] `.claude/skills/` contains feature-workflow, review-output-format, ui-patterns, tdd-workflow, game-patterns.
@@ -71,6 +71,13 @@ Expected:
 - [ ] Auth/secrets/production paths trigger `security-reviewer`.
 - [ ] User-visible surfaces trigger `ui-reviewer`.
 - [ ] Non-trivial implementation changes trigger `architecture-guardian` and `test-runner`.
+
+## Clone & Migration Checks
+
+- [ ] `git status` confirms all expected files are present and intact.
+- [ ] `node .claude/doctor.js` runs successfully (do NOT rely on `/project-doctor` until integrity is confirmed).
+- [ ] `.claude/settings.local.json` is gitignored and not shared across clones.
+- [ ] Slash command `/project-doctor` works (not `/doctor` — `/doctor` triggers Claude's built-in check).
 
 ## Known Local Environment Issues
 

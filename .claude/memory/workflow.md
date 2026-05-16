@@ -30,7 +30,7 @@ type: project
 /adapt-project
 → 生成 project-profile.md 和 review-routing.md 的本地化建议
 → 用户确认后更新 harness 配置
-/doctor
+/project-doctor
 → 检查 settings、hooks、agent 引用、项目画像和 reviewer 路由
 ```
 
@@ -66,7 +66,7 @@ type: project
 
 | 命令 | 作用 | 触发时机 |
 |------|------|----------|
-| `/doctor` | 检查 harness 安装、配置、hooks、agent 引用和项目画像 | 初次接入、迁移或修改 harness 后 |
+| `/project-doctor` | 检查 harness 安装、配置、hooks、agent 引用和项目画像 | 初次接入、迁移或修改 harness 后 |
 | `/adapt-project` | 将通用 harness 本地化为项目策略 | 接入新项目或技术栈变化时 |
 | `/new-feature {name}` | 需求澄清、影响面分析、生成实现计划 | 开发新功能、bugfix、refactor 或风险任务前 |
 | `/build-feature {name}` | 根据 plan 调用 feature-builder 实现，再调用测试/审查 | 计划确认后 |

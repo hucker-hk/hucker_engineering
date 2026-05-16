@@ -16,7 +16,7 @@ const requiredCommands = [
   "build-feature",
   "clean",
   "commit-ready",
-  "doctor",
+  "project-doctor",
   "new-feature",
   "review-all",
   "review-architecture",
@@ -43,6 +43,7 @@ const requiredRules = [
   "architecture",
   "git-workflow",
   "llm-behavior",
+  "migration",
   "security",
   "testing",
   "ui",
@@ -482,6 +483,82 @@ function checkGitignore() {
   }
 }
 
+function checkGitIntegrity() {
+  const gitCheck = spawnSync("git", ["rev-parse", "--is-inside-work-tree"], {
+    encoding: "utf8",
+    cwd: root,
+    timeout: 5000,
+  });
+
+  if (gitCheck.status !== 0 || !gitCheck.stdout?.trim()?.startsWith("true")) {
+    warn("Not inside a git repository — clone/migration integrity cannot be verified");
+    return;
+  }
+
+  const lsFiles = spawnSync("git", ["ls-files"], {
+    encoding: "utf8",
+    cwd: root,
+    timeout: 10000,
+  });
+
+  if (lsFiles.status !== 0) {
+    failHigh("git ls-files failed — cannot verify file tracking");
+    return;
+  }
+
+  const tracked = new Set(lsFiles.stdout.trim().split(/\r?\n/).filter(Boolean));
+
+  const requiredHarnessFiles = [
+    "CLAUDE.md",
+    ".claude/settings.json",
+    ".claude/doctor.js",
+    ".claude/doctor.sh",
+  ];
+
+  for (const command of requiredCommands) {
+    requiredHarnessFiles.push(`.claude/commands/${command}.md`);
+  }
+  for (const agent of requiredAgents) {
+    requiredHarnessFiles.push(`.claude/agents/${agent}.md`);
+  }
+  for (const rule of requiredRules) {
+    requiredHarnessFiles.push(`.claude/rules/${rule}.md`);
+  }
+  for (const skill of requiredSkills) {
+    requiredHarnessFiles.push(`.claude/skills/${skill}/SKILL.md`);
+  }
+  requiredHarnessFiles.push(".claude/hooks/protect-sensitive-files.js");
+  requiredHarnessFiles.push(".claude/hooks/post-edit-check.js");
+  requiredHarnessFiles.push(".claude/memory/workflow.md");
+  requiredHarnessFiles.push("project-profile.md");
+  requiredHarnessFiles.push("review-routing.md");
+  requiredHarnessFiles.push("README.md");
+  requiredHarnessFiles.push("doctor-checklist.md");
+  requiredHarnessFiles.push("commands-reference.md");
+
+  let untracked = 0;
+  for (const filePath of requiredHarnessFiles) {
+    if (tracked.has(filePath)) {
+      pass(`Git tracked: ${filePath}`);
+    } else if (exists(filePath)) {
+      failHigh(`Untracked in git: ${filePath} — file exists locally but not in git index (clone/migration risk)`);
+      untracked += 1;
+    } else {
+      failBlock(`Missing and untracked: ${filePath} — not in git index and not on disk`);
+    }
+  }
+
+  if (untracked === 0) {
+    pass("All required harness files are tracked in git");
+  }
+
+  if (tracked.has(".claude/settings.local.json")) {
+    failHigh(".claude/settings.local.json is tracked in git — should be gitignored");
+  } else {
+    pass(".claude/settings.local.json is not tracked in git");
+  }
+}
+
 console.log("========================================");
 console.log(" Harness Doctor - Self-Check");
 console.log("========================================");
@@ -580,6 +657,9 @@ checkDuplicateStructure();
 
 section("9. Local Git Hygiene");
 checkGitignore();
+
+section("10. Git Integrity");
+checkGitIntegrity();
 
 console.log("");
 console.log("========================================");
